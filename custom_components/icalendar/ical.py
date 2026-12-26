@@ -22,6 +22,14 @@ from homeassistant.helpers import entity_registry as er
 from .location import coordinates
 
 
+# Home Assistant palette. Apple Calendar uses the hex extension, not COLOR names.
+HA_COLORS = {
+    "red": "#F44336", "pink": "#E91E63", "purple": "#926BC7", "indigo": "#3F51B5",
+    "blue": "#2196F3", "cyan": "#00BCD4", "teal": "#009688", "green": "#4CAF50",
+    "lime": "#CDDC39", "yellow": "#FFEB3B", "orange": "#FF9800", "brown": "#795548",
+}
+
+
 def build_icalendar(
     hass: HomeAssistant,
     entity_id: str | None,
@@ -88,6 +96,8 @@ def inject_calendar_metadata(ics: str, calendar_name: str, calendar_color: str |
             injected.append(fold_line(f"X-WR-CALNAME:{escape_text(calendar_name)}"))
             if calendar_color and is_css_color_name(calendar_color):
                 injected.append(f"COLOR:{calendar_color}")
+                if apple_color := HA_COLORS.get(calendar_color.lower()):
+                    injected.append(f"X-APPLE-CALENDAR-COLOR:{apple_color}")
             elif calendar_color and is_hex_color(calendar_color):
                 injected.append(f"X-APPLE-CALENDAR-COLOR:{calendar_color}")
             inserted = True
@@ -117,9 +127,8 @@ def event_from_ha(event: dict[str, Any]) -> Event | None:
         )
         if result.location and (point := coordinates(event.get("_location_coordinates"))):
             result.geo = Geo(*point)
-            # RFC 6868 parameter encoding differs from RFC 5545 TEXT escaping.
-            title = result.location.replace("^", "^^").replace('"', "^'")
-            title = title.replace("\r\n", "\n").replace("\r", "\n").replace("\n", "^n")
+            # ical 14+ applies RFC 6868 parameter encoding itself.
+            title = result.location.replace("\r\n", "\n").replace("\r", "\n")
             result.extras.append(ParsedProperty(
                 name="X-APPLE-STRUCTURED-LOCATION",
                 value=f"geo:{point[0]},{point[1]}",
