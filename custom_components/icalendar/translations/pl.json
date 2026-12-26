@@ -1,0 +1,76 @@
+{
+  "title": "Kalendarze dla iPhone (iCalendar)",
+  "config": {
+    "abort": {
+      "already_configured": "Ten zestaw kalendarzy jest już udostępniony.",
+      "reconfigure_successful": "Zapisano zmiany."
+    },
+    "error": {
+      "invalid_secret": "Klucz musi mieć co najmniej 20 znaków: litery bez polskich znaków, cyfry, podkreślenia lub myślniki.",
+      "entity_not_found": "Wybrany kalendarz jest niedostępny. Sprawdź, czy działa, i spróbuj ponownie.",
+      "no_calendars": "Wybierz co najmniej jeden kalendarz.",
+      "invalid_selection_mode": "Wybierz tryb udostępniania.",
+      "invalid_geocoding_url": "Podaj adres HTTP(S) wyszukiwarki Nominatim, bez hasła i parametrów."
+    },
+    "step": {
+      "user": {
+        "title": "Udostępnij kalendarz",
+        "description": "Tworzy jeden prywatny link do wybranych kalendarzy. Udostępnij wybrane: tylko zaznaczone kalendarze. Udostępnij wszystkie oprócz: cała reszta, także dodane później.",
+        "data": {
+          "selection_mode": "Tryb",
+          "calendar_entity_ids": "Kalendarze",
+          "geocoding_url": "Adres wyszukiwarki lokalizacji (opcjonalnie)"
+        },
+        "data_description": {
+          "geocoding_url": "Wysyła adresy wydarzeń do podanej usługi, żeby pokazać je na mapie Apple. Puste = wyłączone."
+        }
+      },
+      "reconfigure": {
+        "title": "Zmień udostępnianie",
+        "description": "{url_block}\n\nPusty klucz zostawia obecny. Zmiana klucza unieważnia stare linki. Udostępnij wybrane: tylko zaznaczone kalendarze. Udostępnij wszystkie oprócz: cała reszta, także dodane później.",
+        "data": {
+          "secret": "Nowy klucz (opcjonalnie, min. 20 znaków)",
+          "selection_mode": "Tryb",
+          "calendar_entity_ids": "Kalendarze",
+          "geocoding_url": "Adres wyszukiwarki lokalizacji (opcjonalnie)"
+        },
+        "data_description": {
+          "geocoding_url": "Wysyła adresy wydarzeń do podanej usługi, żeby pokazać je na mapie Apple. Puste = wyłączone."
+        }
+      }
+    }
+  },
+  "options": {
+    "error": {
+      "invalid_secret": "Klucz musi mieć co najmniej 20 znaków: litery bez polskich znaków, cyfry, podkreślenia lub myślniki.",
+      "entity_not_found": "Wybrany kalendarz jest niedostępny. Sprawdź, czy działa, i spróbuj ponownie.",
+      "no_calendars": "Wybierz co najmniej jeden kalendarz.",
+      "invalid_selection_mode": "Wybierz tryb udostępniania.",
+      "invalid_geocoding_url": "Podaj adres HTTP(S) wyszukiwarki Nominatim, bez hasła i parametrów.",
+      "already_configured": "Ten zestaw kalendarzy jest już udostępniony."
+    },
+    "step": {
+      "init": {
+        "title": "Ustawienia linku",
+        "description": "{url_block}\n\nPusty klucz zostawia obecny. Zmiana klucza unieważnia stare linki. Udostępnij wybrane: tylko zaznaczone kalendarze. Udostępnij wszystkie oprócz: cała reszta, także dodane później.",
+        "data": {
+          "secret": "Nowy klucz (opcjonalnie, min. 20 znaków)",
+          "selection_mode": "Tryb",
+          "calendar_entity_ids": "Kalendarze",
+          "geocoding_url": "Adres wyszukiwarki lokalizacji (opcjonalnie)"
+        },
+        "data_description": {
+          "geocoding_url": "Wysyła adresy wydarzeń do podanej usługi, żeby pokazać je na mapie Apple. Puste = wyłączone."
+        }
+      }
+    }
+  },
+  "selector": {
+    "selection_mode": {
+      "options": {
+        "include": "Udostępnij wybrane",
+        "exclude": "Udostępnij wszystkie oprócz wybranych"
+      }
+    }
+  }
+}
