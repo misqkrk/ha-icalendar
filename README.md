@@ -1,10 +1,20 @@
 # iCalendar API integration for Home Assistant
 Generates an iCalendar (.ics) link that you can use to view your Home Assistant calendars in another app.
 
+> [!NOTE]
+> This is a fork of [codyc1515/ha-icalendar](https://github.com/codyc1515/ha-icalendar) 2.0.2, updated for Home Assistant 2026.12.
+>
+> - Uses the `ical` library bundled with Home Assistant (14.x) instead of pinning `ical==13.2.2`. The pin conflicts with the version required by the built-in Local Calendar and Local To-do integrations.
+> - Fixes double encoding of Apple location parameters with `ical` 14.
+> - Emits `X-APPLE-CALENDAR-COLOR` for Home Assistant's named calendar colors.
+> - Adds a Polish translation.
+>
+> Tested with Home Assistant 2026.12.2 and `ical` 14.3.1.
+
 ## Installation
 ### HACS (recommended)
 1. [Install HACS](https://hacs.xyz/docs/setup/download), if you did not already.
-2. [![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=chris-y&repository=ha-icalendar&category=integration)
+2. [![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=misqkrk&repository=ha-icalendar&category=integration)
 3. Press the Download button.
 4. Restart Home Assistant.
 
@@ -28,7 +38,7 @@ In the integration reconfigure/options UI, both local and external URL variants 
 
 ## Additional configuration
 For feeds resolving to one calendar, calendar color is taken from Home Assistant's calendar entity UI settings. Combined feeds omit calendar-level color.
-Set it in the calendar entity settings. CSS3 color names are emitted as `COLOR`; hex colors use the `X-APPLE-CALENDAR-COLOR` extension (client support varies).
+Set it in the calendar entity settings. CSS3 color names are emitted as `COLOR`, and Home Assistant palette names also as `X-APPLE-CALENDAR-COLOR`; hex colors use the `X-APPLE-CALENDAR-COLOR` extension (client support varies).
 
 ## Apple Calendar locations
 Apple Calendar's enhanced location field needs coordinates; Home Assistant's `calendar.get_events` normally supplies only an address. Configure **Address lookup URL** in the feed settings with a Nominatim-compatible search endpoint (for example, your own `https://geocoder.example/search`) to resolve text such as `199 Clarence Street, Riccarton`. Leave the setting empty to disable lookup. Include the city and country in addresses when possible to avoid ambiguity.
